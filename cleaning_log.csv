@@ -1,0 +1,10 @@
+step,rows,reason
+raw rows,8000,"4,000 Tele2 + 4,000 Altel"
+masked PII tokens in raw texts,9798,"privacy, collect_data.py"
+duplicate record_id removed,0,same review collected twice
+rows with bad date/rating removed,0,cannot be analysed
+older Altel rows outside 365-day window removed,489,align both brands to 2025-12-14 - 2026-12-13
+missing app_version set to unknown,889,keep rows instead of dropping
+unanswered reviews kept (is_replied=0),990,target signal for H0-1 and H0-3
+reply time < 0 set to missing,73,user edited review after support reply
+wait_minutes above 99th pct (kept),65,> 149.5 min; real joint backlogs

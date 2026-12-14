@@ -1,0 +1,5 @@
+hypothesis,H0,test,statistic,p_value,effect,decision
+H0-1,unanswered share: 1-2 stars = 3-5 stars,chi-square,76.71,1.976554522829528e-18,1-2*: 17.25% vs 3-5*: 10.29% (n=3118 vs 4393),H0 rejected
+H0-2,wait time (min): 1-2 stars = 3-5 stars,Welch t-test,2.02,0.043781520354135385,mean 30.13 vs 27.76 min; median 23.4 vs 22.1 (MW p=0.0001),H0 rejected
+H0-3,unanswered share: Tele2 = Altel,chi-square,13.77,0.0002069895816476822,Tele2: 14.55% vs Altel: 11.62% (n=4000 vs 3511),H0 rejected
+H0-4,wait time (min): Night (22-08) = Day (09-21),Welch t-test,2.06,0.0390317055510915,mean 30.65 vs 27.90 min; median 22.8 vs 22.5 (MW p=0.49),H0 rejected
