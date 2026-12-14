@@ -16,8 +16,10 @@
 | thumbs_up_count | Users who marked the review helpful | integer | count | 0–402 | none |
 | app_version | App version reported by Google Play | categorical | – | 123 versions or `unknown` | `unknown` (889) |
 | review_length | Length of review text | integer | characters | 1–501 | none |
-| is_replied | **Target 1** (H0-1 & H0-3): support replied to review | binary | – | 0/1 | none |
-| reply_type | Type of support reply from keyword rules | categorical | – | `No reply`, `Thanks`, `Redirect`, `Auto-closed`, `Other` | `No reply` (990) |
-| wait_minutes | **Target 2** (H0-2 & H0-4): minutes from review to reply | float | minutes | 0.20–1,149.72 (n = 6,448) | empty (1,063: 990 unanswered + 73 edited after reply) |
+| is_replied | **Target 1** (H0-1 & H0-3): public Google Play reply recorded | binary | – | 0/1 | none |
+| reply_type | Type of public reply from keyword rules | categorical | – | `No reply`, `Thanks`, `Redirect`, `Auto-closed`, `Other` | `No reply` (990) |
+| wait_minutes | **Target 2** (H0-2 & H0-4): minutes from review to public reply (**valid replied reviews only**) | float | minutes | 0.20–1,149.72 (n = 6,448) | empty (1,063: 990 unanswered + 73 edited after reply) |
+
+*Note on `wait_minutes`:* observed only for the 6,448 reviews with a valid non-negative public reply interval; it does **not** measure waiting time for the 990 unanswered reviews (or the 73 reviews edited after the reply).
 
 `data_raw.csv` = 8,000 rows as collected (12 columns: `record_id`, `brand`, `app_id`, `review_timestamp`, `reply_timestamp`, `rating`, `thumbs_up_count`, `app_version`, `review_created_version`, `review_text`, `reply_text`, `fetched_at_utc`), with reviewer names/avatars omitted and 9,798 phone numbers, emails, agent names, and street addresses masked before saving.
